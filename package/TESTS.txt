@@ -1,0 +1,91 @@
+КРАСНАЯ КРОМКА 0.1  /  Протокол автоматических испытаний
+Движок Godot 4.8, запуск на ПК. Это данные симуляции. Производительность Android и поведение реальных шин требуют отдельных измерений.
+sim — разгон до 60 км/ч, остановочный путь в метрах от 60 км/ч, такты торможения, быстрый срыв в занос.
+thermal — коэффициент сцепления шины при разных температурах, нагрев и остывание поверхности на стенде.
+drift — тестовый водитель на ровной площадке. Удержание угла 15–45° с контррулением влево и вправо, выход из заноса. Помощь с рулём отключена.
+matrix — отдельные проверки старта, зон, штрафов и финиша с установкой позиции на трассе.
+drive — непрерывный проезд тестовым водителем по каждой трассе на каждой машине с ограниченной скоростью.
+controls — смена машины и камер, управление, пауза, настройки и возврат в гараж.
+
+
+[ sim ]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Цветущий перевал 43.7508316040039
+Змеиный хребет 40.1658058166504
+Чёрная сосна 46.0664863586426
+SEIRAN S   0-60 in 5.61s, 21.8 m, 302 ticks, 77.3 deg, 3.75 rad/s, 64.6 C, 2.06 bar
+NORD R9   0-60 in 4.06s, 21.1 m, 296 ticks, 81.8 deg, 3.62 rad/s, 85.1 C, 2.07 bar
+WERK 36   0-60 in 5.58s, 21.9 m, 309 ticks, 76.9 deg, 3.49 rad/s, 63.7 C, 2.06 bar
+ИСКРА 07   0-60 in 6.47s, 25.2 m, 343 ticks, 73.3 deg, 3.72 rad/s, 46.1 C, 2.06 bar
+ARASHI GT   0-60 in 5.14s, 19.7 m, 277 ticks, 79.3 deg, 3.79 rad/s, 99.1 C, 2.08 bar
+KITSUNE R   0-60 in 5.37s, 22.0 m, 302 ticks, 77.7 deg, 3.80 rad/s, 64.6 C, 2.06 bar
+KIRIN V   0-60 in 5.92s, 22.3 m, 311 ticks, 75.4 deg, 3.50 rad/s, 75.8 C, 2.07 bar
+HOSHI 86   0-60 in 6.47s, 24.3 m, 341 ticks, 72.5 deg, 3.58 rad/s, 39.1 C, 2.06 bar
+SENKO Z   0-60 in 5.73s, 21.3 m, 301 ticks, 76.4 deg, 3.60 rad/s, 66.6 C, 2.07 bar
+MESA V8   0-60 in 5.60s, 20.9 m, 299 ticks, 78.1 deg, 3.54 rad/s, 88.1 C, 2.07 bar
+
+[ thermal ]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Cold / in range / hot 0.75735044 0.983572 0.59997892; peak then cooled 134.85772903291 -> 66.9163202172552 pressure 2.3366016165051
+
+[ drift ]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SEIRAN S L/R peak 31.5/31.5 deg, held 3.36/3.36 s, distance 60.8/60.8 m, exit 67.2/67.2 km/h
+NORD R9 L/R peak 27.6/27.6 deg, held 3.32/3.32 s, distance 60.9/60.9 m, exit 67.2/67.2 km/h
+WERK 36 L/R peak 26.1/26.1 deg, held 3.28/3.28 s, distance 54.7/54.7 m, exit 56.9/56.9 km/h
+ИСКРА 07 L/R peak 29.1/29.1 deg, held 3.32/3.32 s, distance 55.8/55.8 m, exit 58.2/58.2 km/h
+ARASHI GT L/R peak 32.0/32.0 deg, held 3.40/3.40 s, distance 64.3/64.3 m, exit 71.3/71.3 km/h
+KITSUNE R L/R peak 30.7/30.7 deg, held 3.37/3.37 s, distance 60.5/60.5 m, exit 66.2/66.2 km/h
+KIRIN V L/R peak 32.6/32.6 deg, held 3.41/3.41 s, distance 62.4/62.4 m, exit 67.5/67.5 km/h
+HOSHI 86 L/R peak 26.3/26.3 deg, held 3.27/3.27 s, distance 52.1/52.1 m, exit 53.7/53.7 km/h
+SENKO Z L/R peak 25.9/25.9 deg, held 3.27/3.27 s, distance 54.6/54.6 m, exit 57.2/57.2 km/h
+MESA V8 L/R peak 30.2/30.2 deg, held 3.34/3.34 s, distance 59.4/59.4 m, exit 63.0/63.0 km/h
+Sustained drift with recovery 20/20, overall pass true
+
+[ matrix ]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Start, gate, impact and finish cases: 120 passed=true
+
+[ drive ]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SEIRAN S 500 m: 500.1 m, hits 0, off 0.34 m, max 54.0 km/h
+NORD R9 500 m: 500.0 m, hits 0, off 0.24 m, max 54.1 km/h
+WERK 36 500 m: 500.0 m, hits 0, off 0.32 m, max 53.9 km/h
+ИСКРА 07 500 m: 500.1 m, hits 0, off 0.32 m, max 53.7 km/h
+ARASHI GT 500 m: 500.1 m, hits 0, off 0.36 m, max 54.1 km/h
+KITSUNE R 500 m: 500.0 m, hits 0, off 0.30 m, max 54.0 km/h
+KIRIN V 500 m: 500.0 m, hits 0, off 0.37 m, max 54.0 km/h
+HOSHI 86 500 m: 500.0 m, hits 0, off 0.27 m, max 53.2 km/h
+SENKO Z 500 m: 500.1 m, hits 0, off 0.33 m, max 53.9 km/h
+MESA V8 500 m: 500.1 m, hits 0, off 0.36 m, max 54.1 km/h
+SEIRAN S 850 m: 850.1 m, hits 0, off 0.43 m, max 54.9 km/h
+NORD R9 850 m: 850.1 m, hits 0, off 0.30 m, max 55.1 km/h
+WERK 36 850 m: 850.1 m, hits 0, off 0.36 m, max 55.2 km/h
+ИСКРА 07 850 m: 850.0 m, hits 0, off 0.50 m, max 54.9 km/h
+ARASHI GT 850 m: 850.1 m, hits 0, off 0.45 m, max 54.9 km/h
+KITSUNE R 850 m: 850.1 m, hits 0, off 0.37 m, max 54.9 km/h
+KIRIN V 850 m: 850.0 m, hits 0, off 0.52 m, max 54.9 km/h
+HOSHI 86 850 m: 850.1 m, hits 0, off 0.37 m, max 54.7 km/h
+SENKO Z 850 m: 850.1 m, hits 0, off 0.41 m, max 55.0 km/h
+MESA V8 850 m: 850.0 m, hits 0, off 0.46 m, max 55.1 km/h
+SEIRAN S 1200 m: 1200.0 m, hits 0, off 0.19 m, max 53.8 km/h
+NORD R9 1200 m: 1200.0 m, hits 0, off 0.13 m, max 53.9 km/h
+WERK 36 1200 m: 1200.0 m, hits 0, off 0.18 m, max 53.7 km/h
+ИСКРА 07 1200 m: 1200.1 m, hits 0, off 0.15 m, max 53.3 km/h
+ARASHI GT 1200 m: 1200.1 m, hits 0, off 0.20 m, max 53.9 km/h
+KITSUNE R 1200 m: 1200.1 m, hits 0, off 0.16 m, max 53.8 km/h
+KIRIN V 1200 m: 1200.1 m, hits 0, off 0.20 m, max 53.8 km/h
+HOSHI 86 1200 m: 1200.1 m, hits 0, off 0.13 m, max 52.2 km/h
+SENKO Z 1200 m: 1200.1 m, hits 0, off 0.19 m, max 53.7 km/h
+MESA V8 1200 m: 1200.0 m, hits 0, off 0.21 m, max 53.9 km/h
+Complete routes 30/30
+
+[ controls ]
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Controls, model changes, reset, menu, cameras -- failures 0

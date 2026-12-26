@@ -1,0 +1,7 @@
+{
+  "gravity":9.81, "drag":0.42, "rolling":0.014, "inertia_factor":0.243,
+  "drive_efficiency":0.9, "brake_torque":1850, "brake_front":0.62, "handbrake_torque":2750,
+  "steer_rate":205, "steer_return":260, "steer_damping":0.045, "countersteer":0.62,
+  "transfer_rate":9.0, "wall_damping":0.76, "wall_rebound":0.14,
+  "reverse_ratio":3.2, "idle_rpm":950.0, "clutch_launch_rpm":3400.0
+}
