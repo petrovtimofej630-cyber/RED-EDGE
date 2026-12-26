@@ -1,0 +1,97 @@
+name: Redline Pass Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Locate project or unpack the phone upload
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f project.godot ]]; then
+            echo "GAME=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          else
+            package="$(find . -maxdepth 1 -iname 'RedlinePass*.zip' -print -quit)"
+            test -n "$package" || { echo "::error::Missing RedlinePass-0.1.zip or project.godot"; exit 1; }
+            unzip -q "$package" -d "$RUNNER_TEMP/redline"
+            test -f "$RUNNER_TEMP/redline/project.godot"
+            echo "GAME=$RUNNER_TEMP/redline" >> "$GITHUB_ENV"
+          fi
+
+      - name: Set up Godot 4.8 and the Android tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          BASE="https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable"
+          curl -fL --retry 4 -o editor.zip "$BASE"_linux.x86_64.zip
+          curl -fL --retry 4 -o templates.tpz "$BASE"_export_templates.tpz
+          mkdir -p "$RUNNER_TEMP/bin" "$HOME/.local/share/godot/export_templates/4.8.stable"
+          unzip -q editor.zip
+          mv Godot_v4.8-stable_linux.x86_64 "$RUNNER_TEMP/bin/godot"
+          chmod +x "$RUNNER_TEMP/bin/godot"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          unzip -qjo templates.tpz 'templates/android*' -d "$HOME/.local/share/godot/export_templates/4.8.stable"
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          echo "JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME/bin" >> "$GITHUB_PATH"
+          sdkmanager --install 'platform-tools' 'platforms;android-36' 'build-tools;36.1.0'
+          mkdir -p "$HOME/.config/godot" "$HOME/.android"
+          keytool -genkeypair -noprompt -storetype JKS -keystore "$RUNNER_TEMP/debug.keystore" \
+            -storepass android -alias androiddebugkey -keypass android -keyalg RSA \
+            -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          cat > "$HOME/.config/godot/editor_settings-4.8.tres" <<SETTINGS
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          export/android/debug_keystore = "$RUNNER_TEMP/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          SETTINGS
+
+      - name: Import, test and export the debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GAME"
+          godot --version
+          godot --headless --import
+          godot --headless --script tests/sim.gd
+          godot --headless --script tests/thermal.gd
+          godot --headless --script tests/drift.gd
+          godot --headless --script tests/matrix.gd
+          godot --headless --script tests/drive.gd
+          godot --headless --script tests/controls.gd
+          godot --headless --quit-after 4 -- --garage 2>&1 | tee "$RUNNER_TEMP/boot.log"
+          if grep -Eq 'SCRIPT ERROR:|Failed to load script' "$RUNNER_TEMP/boot.log"; then exit 1; fi
+          mkdir -p "$GITHUB_WORKSPACE/build"
+          apk="$GITHUB_WORKSPACE/build/RedlinePass-0.1.apk"
+          godot --headless --export-debug Android "$apk"
+          test -s "$apk"
+          "$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --verbose "$apk"
+          unzip -Z1 "$apk" > "$RUNNER_TEMP/entries"
+          grep 'lib/arm64-v8a/.*so' "$RUNNER_TEMP/entries"
+          "$ANDROID_HOME/build-tools/36.1.0/aapt" dump badging "$apk" | head -n 6 || true
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: RedlinePass-Android
+          path: build/RedlinePass-0.1.apk
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
